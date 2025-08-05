@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星际旅行者登记站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxyYWRpYWxHcmFkaWVudCBpZD0ic3RhciIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNTAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjEwJSIgY3k9IjIwJSIgcj0iMC4yJSIgZmlsbD0idXJsKCNzdGFyKSIvPjxjaXJjbGUgY3g9IjMwJSIgY3k9IjQwJSIgcj0iMC4zJSIgZmlsbD0idXJsKCNzdGFyKSIvPjxjaXJjbGUgY3g9IjUwJSIgY3k9IjMwJSIgcj0iMC4yJSIgZmlsbD0idXJsKCNzdGFyKSIvPjxjaXJjbGUgY3g9IjcwJSIgY3k9IjYwJSIgcj0iMC4yJSIgZmlsbD0idXJsKCNzdGFyKSIvPjxjaXJjbGUgY3g9IjkwJSIgY3k9IjgwJSIgcj0iMC4zJSIgZmlsbD0idXJsKCNzdGFyKSIvPjwvc3ZnPg==');
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; }
+            to { text-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff; }
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .input-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #00ffff;
+            font-size: 1.2em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            border: none;
+            border-radius: 50px;
+            color: #000;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+        }
+
+        .planet-display {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .planet {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .welcome-message {
+            margin-top: 30px;
+            font-size: 1.5em;
+            color: #00ffff;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="container">
+        <h1>星际旅行者登记站</h1>
+        <p style="font-size: 1.2em; color: #aaa;">欢迎加入宇宙探索计划，请选择你的目的地</p>
+
+        <div class="form-container">
+            <form id="travelForm">
+                <div class="input-group">
+                    <label for="name">地球姓名</label>
+                    <input type="text" id="name" name="name" required placeholder="请输入你的地球身份">
+                </div>
+
+                <div class="input-group">
+                    <label for="species">种族</label>
+                    <select id="species" name="species" required>
+                        <option value="">选择你的种族</option>
+                        <option value="human">人类</option>
+                        <option value="alien">外星访客</option>
+                        <option value="robot">智能机器人</option>
+                        <option value="hybrid">混血生物</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="destination">目的地星球</label>
+                    <select id="destination" name="destination" required>
+                        <option value="">选择你的目的地</option>
+                        <option value="mars">火星殖民地</option>
+                        <option value="europa">木卫二</option>
+                        <option value="titan">土卫六</option>
+                        <option value="kepler">开普勒-452b</option>
+                        <option value="andromeda">仙女座星系</option>
+                    </select>
+                </div>
+
+                <button type="submit">启动传送门</button>
+            </form>
+        </div>
+
+        <div class="planet-display" id="planetDisplay">
+            <div class="planet" id="planet"></div>
+            <div class="welcome-message" id="welcomeMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('travelForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const species = document.getElementById('species').value;
+            const destination = document.getElementById('destination').value;
+            
+            const planetColors = {
+                mars: 'linear-gradient(45deg, #ff6b35, #f7931e)',
+                europa: 'linear-gradient(45deg, #1e3c72, #2a5298)',
+                titan: 'linear-gradient(45deg, #f4e7d7, #c9a66b)',
+                kepler: 'linear-gradient(45deg, #00c851, #007e33)',
+                andromeda: 'linear-gradient(45deg, #aa00ff, #8800cc)'
+            };
+            
+            const planetNames = {
+                mars: '火星红色沙漠',
+                europa: '木卫二冰下海洋',
+                titan: '土卫六甲烷湖泊',
+                kepler: '开普勒超级地球',
+                andromeda: '仙女座星际都市'
+            };
+            
+            const planet = document.getElementById('planet');
+            planet.style.background = planetColors[destination];
+            
+            const welcomeMsg = document.getElementById('welcomeMessage');
+            welcomeMsg.innerHTML = `
+                <p>传送成功！</p>
+                <p>欢迎来自地球的 ${name}</p>
+                <p>你现在的身份是 ${species === 'human' ? '勇敢的人类探险家' : 
+                                     species === 'alien' ? '神秘的外星访客' : 
+                                     species === 'robot' ? '先进的智能机器人' : '独特的混血生物'}</p>
+                <p>目的地：${planetNames[destination]}</p>
+            `;
+            
+            document.getElementById('planetDisplay').style.display = 'block';
+            
+            // 添加特效
+            setTimeout(() => {
+                welcomeMsg.style.display = 'block';
+                welcomeMsg.style.animation = 'glow 2s ease-in-out infinite alternate';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
